@@ -10,7 +10,7 @@
   "homepage": "https://speak-up.pro/en",
   "repository": "https://github.com/TheSpeakUp/speakup-claude-plugin",
   "license": "MIT",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://speak-up.pro/en",
   "privacyPolicyUrl": "https://speak-up.pro/en/privacy",
   "termsOfServiceUrl": "https://speak-up.pro/en/terms",
