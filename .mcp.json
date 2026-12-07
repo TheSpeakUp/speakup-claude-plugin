@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "speakup": {
+      "type": "http",
+      "url": "https://api.speak-up.pro/v2/mcp/transport/",
+      "oauth": {
+        "scopes": "contexts.read events.context speakers.discover speakers.for_request speakers.recommend_for_request speakers.profile_context requests.for_organizer requests.recommended_for_speaker requests.search bookings.for_request bookings.for_event request_bookings.for_speaker direct_bookings.for_organizer direct_bookings.for_speaker chat.read chat.state.write request_forms.read requests.write events.write bookings.write chat.message.write request_forms.write team.read team.write reviews.read reviews.write organizer_profile.read organizer_profile.write speaker_profile.write posts.read posts.write notifications.read operations.propose operations.execute_approved topics.discover"
+      }
+    }
+  }
+}

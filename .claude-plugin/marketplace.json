@@ -1,0 +1,15 @@
+{
+  "name": "speakup",
+  "description": "The SpeakUp plugin for Claude: find event speakers and experts and manage your SpeakUp account.",
+  "owner": {
+    "name": "SpeakUp",
+    "url": "https://speak-up.pro"
+  },
+  "plugins": [
+    {
+      "name": "speakup",
+      "source": "./",
+      "description": "Find event speakers and experts, and manage your SpeakUp speaker requests, events, bookings and chats from Claude. Every change is a proposal you approve in SpeakUp before it runs."
+    }
+  ]
+}
