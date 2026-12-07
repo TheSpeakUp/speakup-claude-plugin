@@ -1,6 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "speakup",
+  "displayName": "SpeakUp",
   "version": "1.0.0",
   "description": "Find event speakers and experts, and manage your SpeakUp speaker requests, events, bookings and chats from Claude. Every change is a proposal you approve in SpeakUp before it runs. Requires a SpeakUp Business or Scale plan.",
   "author": {
@@ -11,7 +12,7 @@
   "repository": "https://github.com/TheSpeakUp/speakup-claude-plugin",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://speak-up.pro/en",
+  "documentationUrl": "https://speak-up.pro/en/mcp",
   "privacyPolicyUrl": "https://speak-up.pro/en/privacy",
   "termsOfServiceUrl": "https://speak-up.pro/en/terms",
   "keywords": [
@@ -24,5 +25,6 @@
     "event planning",
     "speaker search",
     "speaker reviews"
-  ]
+  ],
+  "supportUrl": "https://speak-up.pro/en/support"
 }
