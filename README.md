@@ -10,10 +10,28 @@ language.
 - Search speakers and experts by topic, industry, language and location, and
   read a speaker's profile and reviews summary before you shortlist.
 - Review your speaker requests, events, bookings, chats and notifications.
-- Ask Claude to invite a speaker, reply to a request, send a chat message,
-  draft a request or an event, or book a speaker. Every change is a proposal:
-  you approve it in SpeakUp on the web at https://app.speak-up.pro or in the
-  mobile app before anything is sent.
+- Ask Claude to make changes for you (see the list below).
+
+## What the SpeakUp tools can change
+
+In plain words, with read-and-write access the SpeakUp server's tools can:
+
+- **Send:** chat messages, speaker invitations, and replies to speaker requests.
+- **Publish:** posts and expertise topics on your public SpeakUp profile.
+- **Create and edit:** speaker requests, events, request reply forms, speaker
+  shortlists, your speaker profile, and speaker reviews.
+- **Book and cancel:** book a speaker directly; confirm, accept or cancel
+  request bookings.
+- **Delete and archive:** delete, archive or restore your topics; archive
+  speaker requests and events.
+- **Change access:** invite people to your organizer team.
+- **Read state:** mark your chats or messages as read or unread.
+
+Marking read or unread runs right away. Every other change is a proposal:
+Claude prepares it, you approve it in SpeakUp on the web at
+https://app.speak-up.pro or in the mobile app, and only then does it run.
+Nothing is sent, published, deleted, booked or shared without your approval.
+No tool pays or moves money.
 
 Examples:
 
