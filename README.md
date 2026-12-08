@@ -41,7 +41,7 @@ includes AI assistant access.
 
 ## What is in the plugin
 
-- `.mcp.json`: the SpeakUp server at `https://api.speak-up.pro/v2/mcp/transport/`
+- `.mcp.json`: the SpeakUp server at `https://mcp.speak-up.pro/mcp`
   (OAuth sign-in).
 - `skills/speakup-get-started`: how Claude should use the SpeakUp tools and the
   approval flow.
