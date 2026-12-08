@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "speakup",
   "displayName": "SpeakUp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Find event speakers and experts, and manage your SpeakUp speaker requests, events, bookings and chats from Claude. Every change is a proposal you approve in SpeakUp before it runs. Requires a SpeakUp Business or Scale plan.",
   "author": {
     "name": "SpeakUp",

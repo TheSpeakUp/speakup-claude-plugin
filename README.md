@@ -8,7 +8,8 @@ language.
 ## What you can do
 
 - Search speakers and experts by topic, industry, language and location, and
-  read a speaker's profile and reviews summary before you shortlist.
+  read a speaker's profile and reviews. SpeakUp does not score, rank or
+  flag people: you see the facts and decide whom to contact, invite or book.
 - Review your speaker requests, events, bookings, chats and notifications.
 - Ask Claude to make changes for you (see the list below).
 
@@ -18,8 +19,9 @@ In plain words, with read-and-write access the SpeakUp server's tools can:
 
 - **Send:** chat messages, speaker invitations, and replies to speaker requests.
 - **Publish:** posts and expertise topics on your public SpeakUp profile.
-- **Create and edit:** speaker requests, events, request reply forms, speaker
-  shortlists, your speaker profile, and speaker reviews.
+- **Create and edit:** speaker requests, events, request reply forms, lists of
+  speakers you picked for a request, your speaker profile, and your own
+  speaker reviews.
 - **Book and cancel:** book a speaker directly; confirm, accept or cancel
   request bookings.
 - **Delete and archive:** delete, archive or restore your topics; archive

@@ -1,6 +1,6 @@
 ---
 name: speakup-get-started
-description: Use when the user asks to find, compare or check event speakers and experts, asks about their own SpeakUp requests, events, bookings, chats or notifications, or wants to invite a speaker, reply to a request, send a chat message, draft a request or event, or book a speaker in SpeakUp. Explains the SpeakUp tools, the order to call them in, and the propose-then-approve flow for every change.
+description: Use when the user asks to find or look up event speakers and experts, asks about their own SpeakUp requests, events, bookings, chats or notifications, or wants to invite a speaker, reply to a request, send a chat message, draft a request or event, or book a speaker in SpeakUp. Explains the SpeakUp tools, the order to call them in, and the propose-then-approve flow for every change.
 ---
 
 # Getting started with SpeakUp
@@ -14,19 +14,21 @@ tools work on the signed-in user's SpeakUp account.
    speaker or both), which organizer they act for, and what they can see.
 2. If you are unsure which tool fits, call `speakup_mcp_tool_registry`.
 
-## Recommending a speaker
+## Finding speakers
 
-- Find candidates with `speakup_mcp_discover_speakers` (or the topic tools such
-  as `speakup_mcp_discover_topics_by_expertise`).
-- Before you recommend or compare a speaker, pull
-  `speakup_mcp_discover_speaker_profile_context`,
+- Search with `speakup_mcp_discover_speakers` (or the topic tools such as
+  `speakup_mcp_discover_topics_by_expertise`) using the criteria the user
+  gives: topic, industry, language, location, format, fee range.
+- To show a speaker, pull `speakup_mcp_discover_speaker_profile_context`,
   `speakup_mcp_discover_topics_by_speaker` and
-  `speakup_mcp_discover_speaker_reviews_summary` for that speaker, and base the
-  recommendation on what they return. The profile context does not carry
-  topics; the topics tool does.
+  `speakup_mcp_discover_speaker_reviews_summary`, and present what they return
+  as facts. The profile context does not carry topics; the topics tool does.
+- Do not score, rank, rate or label speakers, and do not pick one for the
+  user. Show the facts against the user's own criteria; the user decides whom
+  to contact, invite or book.
 - Never invent speakers, ratings, fees, availability or reviews. If a speaker
-  has no reviews yet, say so. If the tools return nothing that fits, say so and
-  suggest a broader search.
+  has no reviews yet, say so. If the tools return nothing that matches, say so
+  and suggest a broader search.
 
 ## Requests, events, bookings and chats
 
