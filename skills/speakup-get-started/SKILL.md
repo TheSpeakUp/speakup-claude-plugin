@@ -1,12 +1,13 @@
 ---
 name: speakup-get-started
-description: Use when the user asks to find or look up event speakers and experts, asks about their own SpeakUp requests, events, bookings, chats or notifications, or wants to invite a speaker, reply to a request, send a chat message, draft a request or event, or book a speaker in SpeakUp. Explains the SpeakUp tools, the order to call them in, and the propose-then-approve flow for every change.
+description: Use when the user asks to find or look up event speakers and experts, asks about their own SpeakUp requests, events, bookings, chats or notifications, or wants to invite a speaker, reply to a request, send a chat message, edit a request or event, or book a speaker in SpeakUp. Explains the SpeakUp tools, the order to call them in, and that each change runs as soon as the user allows the tool call.
 ---
 
 # Getting started with SpeakUp
 
 SpeakUp pairs event organizers with verified speakers and experts. The SpeakUp
 tools work on the signed-in user's SpeakUp account.
+The connector is available on SpeakUp Business and Scale plans.
 
 ## Start every session with context
 
@@ -26,6 +27,13 @@ tools work on the signed-in user's SpeakUp account.
 - Do not score, rank, rate or label speakers, and do not pick one for the
   user. Show the facts against the user's own criteria; the user decides whom
   to contact, invite or book.
+  If the user asks for a "best" speaker or a score, say: "SpeakUp does not
+  score, rank or flag people: it returns profiles and facts, and you decide
+  whom to contact, invite or book."
+- A result may carry `match_reasons`: which of the user's own criteria it
+  matches (topic, industry, location, format, language, dates), in plain
+  words. Pass them on as facts about the user's criteria; they are not a
+  rating of the person.
 - Never invent speakers, ratings, fees, availability or reviews. If a speaker
   has no reviews yet, say so. If the tools return nothing that matches, say so
   and suggest a broader search.
@@ -60,32 +68,68 @@ tools work on the signed-in user's SpeakUp account.
   `speakup_mcp_discover_speaker_request_bookings`,
   `speakup_mcp_discover_speaker_direct_bookings`.
 
-## Changes go through approval in SpeakUp
+## Changes: each one runs as soon as the user allows the tool call
 
-Nothing you do changes the user's account directly. Every change is a
-proposal that the user approves in SpeakUp.
+Every SpeakUp tool that changes something acts in the same call. The assistant
+shows the user the tool call and asks them to allow it; that is the only
+confirmation. SpeakUp has no separate approval step.
 
-1. Read first. Before you propose a change, read the record it touches (the
-   request, the event, the booking or the chat thread) so the proposal carries
-   the right ids and current values.
-2. Propose. Call the matching `speakup_mcp_propose_*` tool, for example
-   `speakup_mcp_propose_request_speaker_invitation` to invite a speaker,
-   `speakup_mcp_propose_request_speaker_reply` to reply to a request,
-   `speakup_mcp_propose_chat_message` to send a chat message,
-   `speakup_mcp_propose_request_content_draft` to draft a speaker request, or
-   `speakup_mcp_propose_direct_booking` to book a speaker directly. Show the
-   user what you proposed, in plain words.
-3. The user approves it in SpeakUp, on the web at https://app.speak-up.pro or
-   in the mobile app. Tell the user where to approve it.
-4. Only after approval, run it with `speakup_mcp_execute_operation`, and tell
-   the user the result that tool returns.
+1. Read first. Before you change anything, read the record it touches (the
+   request, the event, the booking, the topic or the chat thread) so the call
+   carries the right ids and current values.
+2. Change only what the user asked for. Before the call, say in plain words
+   what it will do and who will be notified.
+3. Report what the tool returns. Never say an invitation, reply, booking or
+   review was sent or made unless the tool returned success. If the call failed
+   or the user declined it, nothing changed: say so.
 
-Never say an invitation, reply, message or booking was sent or made until the
-execute step returned success. A proposal that was not approved changed
-nothing. `speakup_mcp_mark_chat_read` is the one direct change: it marks a
-chat as read, and only when the user asks for it.
+What each tool changes:
 
-If no `speakup_mcp_propose_*` tools are available, the user connected SpeakUp
-with read access only. Say so, and tell them they can reconnect SpeakUp and
-allow changes on the consent screen, or finish the change in SpeakUp at
-https://app.speak-up.pro.
+- `speakup_mcp_invite_speaker_to_request` invites a speaker to one of the
+  user's requests. The speaker is notified, and the invitation counts toward
+  the plan's invitation limit.
+- `speakup_mcp_reply_to_speaker_request` replies to a request as the signed-in
+  speaker; the organizer's team is notified. When the request has a reply form
+  (`speakup_mcp_discover_request_reply_form`), answer its questions in
+  `field_responses`.
+- `speakup_mcp_change_booking_status` moves a request booking to a new status.
+  The other side is notified. `CONFIRMED` and the cancelled statuses are final.
+- `speakup_mcp_book_speaker_directly` books a speaker outside a request. The
+  speaker is notified, and the booking counts toward the plan's monthly
+  direct-booking limit.
+- `speakup_mcp_save_speaker_shortlist` saves the speakers the user picked for a
+  request, with the user's own notes. Nobody is notified.
+- `speakup_mcp_save_request_reply_form` adds a reply form to a request.
+- `speakup_mcp_edit_request_content` and `speakup_mcp_edit_event_content`
+  replace the fields you send on an existing request or event; fields you leave
+  out stay as they are.
+- `speakup_mcp_archive_speaker_request` and `speakup_mcp_archive_event` archive
+  a request or an event; the user can unarchive it in SpeakUp.
+- `speakup_mcp_invite_team_member` emails an invitation to join the organizer
+  team. If the account still owes the e-mail code SpeakUp sent, the call is
+  refused: tell the user to confirm the code in SpeakUp at
+  https://app.speak-up.pro, then try again.
+- `speakup_mcp_update_speaker_profile` changes the public speaker profile right
+  away.
+- `speakup_mcp_review_speaker` publishes a review on the speaker's public
+  profile for a completed booking; the speaker is notified. One review per
+  booking.
+- Topics: `speakup_mcp_create_topic` (a private draft),
+  `speakup_mcp_edit_topic`, `speakup_mcp_publish_topic`,
+  `speakup_mcp_archive_topic`, `speakup_mcp_restore_topic` (back to a draft)
+  and `speakup_mcp_delete_topic` (permanent, cannot be undone).
+- `speakup_mcp_send_chat_message` sends a message the other participant sees
+  right away. `speakup_mcp_publish_post` publishes a post; it can also schedule
+  one (`status: scheduled` with `scheduled_at`) or save it unpublished
+  (`status: draft`).
+- `speakup_mcp_mark_chat_read` and `speakup_mcp_set_chat_message_read_state`
+  change only the user's own read state. Call them only when the user asks.
+
+There is no tool that creates a speaker request or an event: the user creates
+them in SpeakUp at https://app.speak-up.pro, and you can then edit their
+content. No tool pays or moves money.
+
+If no change tools (such as `speakup_mcp_invite_speaker_to_request`) are
+available, the user connected SpeakUp with read access only. Say so, and tell
+them they can reconnect SpeakUp and choose read + write on the consent screen,
+or make the change in SpeakUp at https://app.speak-up.pro.

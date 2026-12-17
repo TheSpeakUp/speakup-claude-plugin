@@ -9,7 +9,7 @@
     {
       "name": "speakup",
       "source": "./",
-      "description": "Find event speakers and experts, and manage your SpeakUp speaker requests, events, bookings and chats from Claude. Every change is a proposal you approve in SpeakUp before it runs."
+      "description": "Find event speakers and experts, and manage your SpeakUp speaker requests, events, bookings and chats from Claude. Each change runs as soon as you allow the tool call in Claude; there is no separate approval step in SpeakUp. Requires a SpeakUp Business or Scale plan."
     }
   ]
 }
