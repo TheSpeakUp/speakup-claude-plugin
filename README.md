@@ -8,10 +8,11 @@ language.
 ## What you can do
 
 - Search speakers and experts by topic, industry, language and location, and
-  read a speaker's profile and reviews. SpeakUp does not score, rank or
-  flag people: you see the facts and decide whom to contact, invite or book.
-  Each result lists which of your own criteria it matches, such as topic,
-  language or location.
+  read a speaker's profile and reviews. SpeakUp computes no score or rank
+  for people. A profile shows facts: verified status, whether the speaker is new,
+  and the average star rating and reviews that other SpeakUp users wrote.
+  Each search result lists which of your own criteria it matches, such as
+  topic, language or location. You decide whom to contact, invite or book.
 - Review your speaker requests, events, bookings, chats and notifications.
 - Ask Claude to make changes for you (see the list below).
 
@@ -24,7 +25,9 @@ In plain words, with read-and-write access the SpeakUp server's tools can:
 - **Edit:** the content of your existing speaker requests and events, your
   topics, and your speaker profile.
 - **Create:** topic drafts, request reply forms, lists of speakers you picked
-  for a request, and reviews of speakers after a completed booking.
+  for a request, and reviews of speakers after a completed booking (a review
+  carries the 1-5 star rating you give and is public on the speaker's
+  profile).
 - **Book and cancel:** book a speaker directly; confirm, accept or cancel
   request bookings.
 - **Delete and archive:** delete, archive or restore your topics; archive
@@ -35,9 +38,10 @@ In plain words, with read-and-write access the SpeakUp server's tools can:
 Each change runs as soon as you allow the tool call in Claude. There is no
 separate approval step in SpeakUp, so read what Claude is about to do before
 you allow it. Invitations, replies, booking changes, direct bookings, reviews
-and team invitations notify the other person. Confirmed or cancelled bookings
-and deleted topics are final; archived requests and events can be unarchived
-in SpeakUp. There is no tool that creates a speaker request or an event: you
+and team invitations notify the other person. Which booking status changes
+are allowed depends on your role and the booking's current status; SpeakUp
+refuses a change that is not allowed. Deleted topics cannot be restored;
+archived requests and events can be unarchived in SpeakUp. There is no tool that creates a speaker request or an event: you
 create them in SpeakUp, and Claude can then edit their content. No tool pays
 or moves money.
 
@@ -59,7 +63,9 @@ Examples:
    On claude.ai and in Cowork, add it from the plugin directory.
 2. The first time Claude uses SpeakUp, sign in with your SpeakUp account in the
    browser window that opens and choose, area by area, what Claude may do:
-   read only, or also make changes.
+   read only, or also make changes. Claude sees the full list of SpeakUp tools
+   either way; SpeakUp refuses a call that needs access you did not give, and
+   nothing changes.
 3. You can revoke Claude's access to SpeakUp at any time.
 
 You need an existing SpeakUp account on a Business or Scale plan, which
